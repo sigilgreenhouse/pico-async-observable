@@ -5,6 +5,8 @@ AsyncObservable is a 'pico' — a tiny package. This one bridges a common case t
 
 AsyncObservable should be usable on any configuration of Swift 6 where Swift Concurrency is available.
 
+**Play with it:** You can download the self-contained [SwiftUI playground](https://codeberg.org/sigilgreenhouse/uiplayground-pico-async-observable), [command-line sample](https://codeberg.org/sigilgreenhouse/playground-pico-async-observable), or the [SPI Playgrounds](https://swiftpackageindex.com/try-in-a-playground) app to play around with this package.
+
 ### What's a 'pico'?
 
 ![The Pico icon.](./Documentation/Images/Picos-64w.png)
@@ -80,7 +82,7 @@ Button("No, Wait, Nevermind", role: .cancel) {
 }
 ```
 
-Attempts have an identifier that changes at every reload, so you can monitor new attempts starting and ending by monitoring changes on the attempt's' `id` and `isLoading` properties. Canceling will also change the attempt ID, but `isLoading` will remain false, and the result value will remain `nil`.
+Attempts have an identifier that changes at every reload, so you can monitor new attempts starting and ending by monitoring changes on the attempt's `id` and `isLoading` properties. Canceling will also change the attempt ID, but `isLoading` will remain false, and the result value will remain `nil`.
 
 ```swift
 VStack {
@@ -130,7 +132,7 @@ if let error = $luckyNumber.attempt.error {
 }
 ```
 
-If for any reason you want to prevent any linkage to SwiftUI in a build target that can import that package, you can depend on and import the `AsyncObservableCore` module instead. This will produce a library that only links to the Swift runtime and to Foundation (or FoundationEssentials if the latter is available).
+If for any reason you want to prevent any linkage to SwiftUI in a build target that can import that package, you can depend on and import the `AsyncObservableCore` module instead. This will produce a library that only links to the Swift runtime and to Foundation (or [FoundationEssentials](https://github.com/swiftlang/swift-foundation) if the latter is available).
 
 ```swift
 .target(
